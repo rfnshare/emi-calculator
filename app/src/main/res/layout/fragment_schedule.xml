@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/cream">
+
+    <!-- Empty State -->
+    <LinearLayout
+        android:id="@+id/scheduleEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:background="@drawable/bg_card"
+        android:elevation="2dp"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📅"
+            android:textSize="40sp"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Calculate first to see\namortization schedule"
+            android:textColor="@color/text_light"
+            android:textSize="14sp"
+            android:gravity="center" />
+    </LinearLayout>
+
+    <!-- Schedule Content: vertical layout fills height, table scrolls in the middle -->
+    <LinearLayout
+        android:id="@+id/scheduleContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- Export Card: fixed at top, no scroll -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="14dp"
+            android:layout_margin="16dp"
+            android:elevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="AMORTIZATION"
+                    android:textColor="@color/text_light"
+                    android:textSize="10sp"
+                    android:textAllCaps="true"
+                    android:letterSpacing="0.1" />
+
+                <!-- Issue 5 fix: minWidth=0, explicit padding so text never clips -->
+                <Button
+                    android:id="@+id/btnExportFull"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Full CSV"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@drawable/bg_navy_button_small"
+                    android:stateListAnimator="@null"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:layout_marginEnd="8dp" />
+
+                <Button
+                    android:id="@+id/btnExportPartial"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Range"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@drawable/bg_toggle_unselected"
+                    android:stateListAnimator="@null"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp" />
+            </LinearLayout>
+
+            <!-- Partial Range Row -->
+            <LinearLayout
+                android:id="@+id/partialRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_partial_row"
+                android:padding="10dp"
+                android:layout_marginTop="10dp"
+                android:visibility="gone">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="From:" android:textSize="12sp" android:textColor="@color/text_mid"
+                    android:layout_marginEnd="6dp" />
+
+                <EditText
+                    android:id="@+id/etFrom"
+                    android:layout_width="60dp"
+                    android:layout_height="36dp"
+                    android:inputType="number"
+                    android:textSize="13sp"
+                    android:padding="6dp"
+                    android:textColor="@android:color/black"
+                    android:textColorHint="#888888"
+                    android:background="@drawable/bg_input"
+                    android:layout_marginEnd="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="To:" android:textSize="12sp" android:textColor="@color/text_mid"
+                    android:layout_marginEnd="6dp" />
+
+                <EditText
+                    android:id="@+id/etTo"
+                    android:layout_width="60dp"
+                    android:layout_height="36dp"
+                    android:inputType="number"
+                    android:textSize="13sp"
+                    android:padding="6dp"
+                    android:background="@drawable/bg_input"
+                    android:textColor="@android:color/black"
+                    android:textColorHint="#888888"
+                    android:layout_marginEnd="10dp" />
+
+                <!-- Issue 5 fix: Get CSV button text clipping fix -->
+                <Button
+                    android:id="@+id/btnGetCsv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Get CSV"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:textAllCaps="false"
+                    android:background="@drawable/bg_gold_button_small"
+                    android:stateListAnimator="@null"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Issue 6: Table card takes all remaining space, header pinned, rows scroll -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            android:elevation="2dp">
+
+            <!-- Pinned header row - always visible -->
+            <LinearLayout
+                android:id="@+id/tableHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@color/cream"
+                android:padding="12dp">
+
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="MO"
+                    android:textSize="10sp" android:textStyle="bold"
+                    android:textAllCaps="true" android:textColor="@color/text_dark" />
+
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="2" android:text="PRINCIPAL"
+                    android:textSize="10sp" android:textStyle="bold"
+                    android:textAllCaps="true" android:textColor="@color/text_dark" />
+
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="2" android:text="INTEREST"
+                    android:textSize="10sp" android:textStyle="bold"
+                    android:textAllCaps="true" android:textColor="@color/text_dark" />
+
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="2" android:text="BALANCE"
+                    android:textSize="10sp" android:textStyle="bold"
+                    android:textAllCaps="true" android:textColor="@color/text_dark" />
+            </LinearLayout>
+
+            <!-- Scrollable table body only -->
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:id="@+id/tableContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+
+            <!-- Pagination pinned at bottom -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:background="@drawable/bg_pagination">
+
+                <TextView
+                    android:id="@+id/tvPageInfo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="1–12 of 24"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_mid" />
+
+                <!-- Page number buttons added dynamically in ScheduleFragment -->
+                <LinearLayout
+                    android:id="@+id/pageNumberContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical" />
+
+                <Button
+                    android:id="@+id/btnPrev"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:text="‹"
+                    android:textSize="18sp"
+                    android:backgroundTint="@null"
+                    android:background="@drawable/bg_page_btn"
+                    android:textColor="@color/navy"
+                    android:stateListAnimator="@null"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:layout_marginEnd="6dp" />
+
+                <Button
+                    android:id="@+id/btnNext"
+                    android:backgroundTint="@null"
+                    android:background="@drawable/bg_page_btn"
+                    android:textColor="@color/navy"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:text="›"
+                    android:textSize="18sp"
+                    android:stateListAnimator="@null"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

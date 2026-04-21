@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Dark background circle -->
+    <path
+        android:fillColor="#0D1B2A"
+        android:pathData="M24,2 A22,22 0 1,1 23.99,2 Z" />
+
+    <!-- Gold ring -->
+    <path
+        android:strokeColor="#C9A84C"
+        android:strokeWidth="1.5"
+        android:pathData="M24,5 A19,19 0 1,1 23.99,5 Z" />
+
+    <!-- UPDATED: Bottom decorative shape moved inward -->
+    <path
+        android:fillColor="#C9A84C"
+        android:pathData="M 19,33 Q 27,40 37,29 L 35.5,29 L 39,25 L 41,30 L 39.5,30 Q 27,42 18.5,33 Z" />
+
+    <!-- Centered group -->
+    <group android:translateX="0" android:translateY="1">
+
+        <!-- Horizontal line -->
+        <path
+            android:strokeColor="#C9A84C"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:pathData="M 13.5,19 L 34.5,19" />
+
+        <!-- Main curved symbol -->
+        <path
+            android:strokeColor="#C9A84C"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M 19.5,15 L 19.5,27 C 19.5,33.5 27.5,33.5 27.5,27" />
+
+        <!-- Top diagonal -->
+        <path
+            android:strokeColor="#C9A84C"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:pathData="M 19.5,15 C 23.5,11.5 27.5,13.5 31.5,10.5" />
+
+    </group>
+
+</vector>

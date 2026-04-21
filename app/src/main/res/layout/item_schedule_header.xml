@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:background="@color/cream"
+    android:padding="12dp">
+
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:text="MONTH"
+        android:textSize="10sp" android:textStyle="bold"
+        android:textAllCaps="true" android:textColor="@color/text_dark" />
+
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="2" android:text="PRINCIPAL"
+        android:textSize="10sp" android:textStyle="bold"
+        android:textAllCaps="true" android:textColor="@color/text_dark" />
+
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="2" android:text="INTEREST"
+        android:textSize="10sp" android:textStyle="bold"
+        android:textAllCaps="true" android:textColor="@color/text_dark" />
+
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="2" android:text="BALANCE"
+        android:textSize="10sp" android:textStyle="bold"
+        android:textAllCaps="true" android:textColor="@color/text_dark" />
+</LinearLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EMI Calculator</string>
+    <string name="tab_calculator">Calculator</string>
+    <string name="tab_summary">Summary</string>
+    <string name="tab_schedule">Schedule</string>
+    <string name="btn_calculate">Calculate EMI →</string>
+    <string name="btn_months">Months</string>
+    <string name="btn_years">Years</string>
+    <string name="currency_symbol">৳</string>
+    <string name="msg_calc_complete">Calculation Complete ✓</string>
+    <string name="msg_invalid_amount">Enter a valid loan amount</string>
+    <string name="msg_invalid_rate">Enter a valid interest rate</string>
+    <string name="msg_invalid_tenure">Enter a valid tenure</string>
+    <string name="msg_no_data">No data to export</string>
+    <string name="msg_invalid_range">Invalid range</string>
+    <string name="empty_summary">Enter details and calculate to see summary</string>
+    <string name="empty_schedule">Calculate first to see amortization schedule</string>
+</resources>

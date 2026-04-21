@@ -1,0 +1,4 @@
+<!-- Add this entry to your existing res/values/dimens.xml -->
+<resources>
+    <dimen name="page_chip_height">32dp</dimen>
+</resources>
