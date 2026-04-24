@@ -28,4 +28,9 @@
     <color name="colorBackground">#F8F4ED</color>
     <color name="text_muted">#AAB4C3</color>
 
+    <!-- Semantic surface colors — overridden in values-night/colors.xml -->
+    <color name="color_card_bg">#FFFFFF</color>
+    <color name="color_input_bg">#F8F4ED</color>
+    <color name="color_header_bg">#F8F4ED</color>
+
 </resources>

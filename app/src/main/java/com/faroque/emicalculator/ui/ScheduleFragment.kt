@@ -14,6 +14,7 @@ import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import com.faroque.emicalculator.R
 import com.faroque.emicalculator.data.EmiState
+import com.faroque.emicalculator.utils.AppLogger
 import com.faroque.emicalculator.utils.FormatUtils
 import java.io.File
 import java.io.FileOutputStream
@@ -81,11 +82,15 @@ class ScheduleFragment : Fragment(), UpdatableFragment {
 
     // 3. This is the crucial missing piece. MainActivity calls this when you click the tab.
     override fun updateDisplay() {
-        // Reset to first page whenever the data might have changed
+        // Guard: onViewCreated initialises all lateinit vars and calls us itself.
+        // If the view isn't ready yet (e.g. called during Activity.onCreate before
+        // the fragment reaches STARTED state), return early — no crash.
+        if (view == null || !::emptyState.isInitialized) {
+            AppLogger.d("ScheduleFragment", "updateDisplay() called before view ready — skipping")
+            return
+        }
         currentPage = 1
         lastPage = 1
-
-        // Refresh the UI based on EmiState
         renderPage()
     }
 

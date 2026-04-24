@@ -52,7 +52,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="৳5,00,000"
-                    android:textColor="@color/navy"
+                    android:textColor="@color/text_dark"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -69,7 +69,7 @@
                     android:inputType="number"
                     android:text="500000"
                     android:textSize="16sp"
-                    android:textColor="@color/navy"
+                    android:textColor="@color/text_dark"
                     android:background="@drawable/bg_input"
                     android:paddingTop="13dp"
                     android:paddingBottom="13dp"
@@ -151,7 +151,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="8.5%"
-                    android:textColor="@color/navy"
+                    android:textColor="@color/text_dark"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -163,7 +163,7 @@
                 android:inputType="numberDecimal"
                 android:text="8.5"
                 android:textSize="16sp"
-                android:textColor="@color/navy"
+                android:textColor="@color/text_dark"
                 android:background="@drawable/bg_input"
                 android:padding="13dp" />
 
@@ -260,7 +260,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="24 months"
-                    android:textColor="@color/navy"
+                    android:textColor="@color/text_dark"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -273,7 +273,7 @@
                 android:inputType="number"
                 android:text="24"
                 android:textSize="16sp"
-                android:textColor="@color/navy"
+                android:textColor="@color/text_dark"
                 android:background="@drawable/bg_input"
                 android:padding="13dp" />
 

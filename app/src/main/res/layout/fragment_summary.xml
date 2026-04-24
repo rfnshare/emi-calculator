@@ -100,7 +100,7 @@
                         android:layout_marginBottom="4dp" />
                     <TextView android:id="@+id/tvPrincipal" android:layout_width="wrap_content"
                         android:layout_height="wrap_content" android:text="৳0"
-                        android:textColor="@color/navy" android:textSize="15sp" android:textStyle="bold" />
+                        android:textColor="@color/text_dark" android:textSize="15sp" android:textStyle="bold" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -136,7 +136,7 @@
                         android:layout_marginBottom="4dp" />
                     <TextView android:id="@+id/tvTotalPayment" android:layout_width="wrap_content"
                         android:layout_height="wrap_content" android:text="৳0"
-                        android:textColor="@color/navy" android:textSize="15sp" android:textStyle="bold" />
+                        android:textColor="@color/text_dark" android:textSize="15sp" android:textStyle="bold" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -154,7 +154,7 @@
                         android:layout_marginBottom="4dp" />
                     <TextView android:id="@+id/tvTenure" android:layout_width="wrap_content"
                         android:layout_height="wrap_content" android:text="0 mo"
-                        android:textColor="@color/navy" android:textSize="15sp" android:textStyle="bold" />
+                        android:textColor="@color/text_dark" android:textSize="15sp" android:textStyle="bold" />
                 </LinearLayout>
             </GridLayout>
 
@@ -271,7 +271,7 @@
                         android:text="Principal"
                         android:textSize="11sp"
                         android:textStyle="bold"
-                        android:textColor="@color/navy"
+                        android:textColor="@color/text_dark"
                         android:layout_marginEnd="18dp" />
 
                     <View
